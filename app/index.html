@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday Scout — Real deals, checked today</title>
+<meta name="description" content="Black Friday 2026 deal finder: 36 real deals at Amazon, Walmart, Best Buy and Target, each with its sale price, usual price, discount, store link, check time and an honest is-it-really-a-deal signal.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<noscript><p style="max-width:1080px;margin:0 auto;padding:16px 20px;background:#fdecec;color:#a61e1e;font-weight:700">Black Friday Scout needs JavaScript to search and filter its 36 deals. The deal list itself loads with JavaScript enabled.</p></noscript>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Black Friday Week &middot; 19&ndash;30 Nov 2026</p>
+    <h1>Black Friday <span>Scout</span></h1>
+    <p class="tagline">Real deals, checked today — no inflated was-prices, no filler. Every price below was read on <strong>27 Nov 2026</strong> at the named store or in a deals roundup that names the store.</p>
+    <dl class="stats" id="stats">
+      <div><dt>Deals checked</dt><dd id="stat-deals">&ndash;</dd></div>
+      <div><dt>New lows</dt><dd id="stat-lows">&ndash;</dd></div>
+      <div><dt>Biggest saving</dt><dd id="stat-best">&ndash;</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">&ndash;</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search and filters">
+    <div class="search-row">
+      <label class="search-box">
+        <span class="visually-hidden">Search deals</span>
+        <input id="search" type="search" placeholder="Search a product or brand — try &ldquo;AirPods&rdquo; or &ldquo;Dyson&rdquo;" autocomplete="off">
+      </label>
+      <label class="select-wrap">Sort
+        <select id="sort">
+          <option value="discount">Biggest discount first</option>
+          <option value="saving">Biggest saving ($) first</option>
+          <option value="price-low">Lowest price first</option>
+          <option value="price-high">Highest price first</option>
+          <option value="signal">Best deal signal first</option>
+        </select>
+      </label>
+    </div>
+    <div class="filter-row" id="category-chips" role="group" aria-label="Filter by category"></div>
+    <div class="filter-row filter-row--second">
+      <div class="chip-group" id="store-chips" role="group" aria-label="Filter by store"></div>
+      <div class="chip-group" id="discount-chips" role="group" aria-label="Filter by minimum discount">
+        <button type="button" class="chip" data-min="0">Any discount</button>
+        <button type="button" class="chip" data-min="25">25% off +</button>
+        <button type="button" class="chip" data-min="40">40% off +</button>
+        <button type="button" class="chip" data-min="50">50% off +</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="lows-only"> New lows only</label>
+    </div>
+  </section>
+
+  <p class="results-line" id="results-line" aria-live="polite"></p>
+  <section class="deal-grid" id="deal-grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount.</p>
+
+  <section class="compare" id="compare" aria-label="Same product, two stores">
+    <h2>Same product, two stores</h2>
+    <p>Where the same item is on sale at two stores, here is the honest comparison — the cheaper store wins, and the gap is usually small.</p>
+    <ul id="compare-list"></ul>
+  </section>
+
+  <section class="method" aria-label="How prices were checked">
+    <h2>How these prices were checked</h2>
+    <p id="method-text"></p>
+    <ul class="method-points">
+      <li><strong>When:</strong> every price was read on 27 Nov 2026, Black Friday itself.</li>
+      <li><strong>Where:</strong> at the named store, or in a deals roundup that names the store — each card cites its source.</li>
+      <li><strong>Links:</strong> each &ldquo;View at store&rdquo; button opens the store&rsquo;s own search for that exact product, so you can verify the live price before buying.</li>
+      <li><strong>Signals:</strong> <span class="sig sig-new-low">New low</span> means the lowest price tracked this season; <span class="sig sig-strong">Strong price</span> is a genuine cut on a current model; <span class="sig sig-routine">Routine sale</span> is the usual holiday cut; <span class="sig sig-watch">Check the fine print</span> means the headline % is off a list price the model rarely sells at.</li>
+      <li><strong>Warning:</strong> prices and stock move fast during Black Friday week. Confirm the price at checkout — if it has risen, the deal is gone.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Black Friday Scout — an independent deal finder. Not affiliated with Amazon, Walmart, Best Buy, Target or any brand shown. Store and brand names belong to their owners. Prices checked 27 Nov 2026; they can change.</p>
+</footer>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="detail-card" id="detail-card"></div>
+</div>
+</body>
+</html>
